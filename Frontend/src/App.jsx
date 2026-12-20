@@ -17,7 +17,8 @@ const App = () => {
   return (
     <>
     {showLogin ? <LoginPopup setShowLogin={setShowLogin}/> : <></>}
-    <div className="app">
+    <div className="app-shell">
+      <div className="app">
         <Navbar setShowLogin = {setShowLogin}/>
         <Routes>
             <Route path="/" element = {<Home/>}/>
@@ -27,9 +28,9 @@ const App = () => {
             <Route path="/myorders" element = {<MyOrders/>}/>
 
         </Routes>
-
+      </div>
+      <Footer/>
     </div>
-        <Footer/>
     </>
 
   )
