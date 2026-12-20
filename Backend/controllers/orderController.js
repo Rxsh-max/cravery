@@ -93,5 +93,15 @@ const listOrders = async(req,res) => {
      res.json({success:false,message : "Error"})
   }
 }
+const updateStatus = async(req, res) => {
+  try {
 
-export { placeOrder,verifyOrder,userOrders,listOrders };
+      await orderModel.findByIdAndUpdate(req.body.orderId,{status : req.body.status})
+      res.json({success : true, message : "status upadated"})
+      
+  } catch (error) {
+      res.json({success : false, message : "Error"})
+  }
+}
+
+export { placeOrder,verifyOrder,userOrders,listOrders,updateStatus };

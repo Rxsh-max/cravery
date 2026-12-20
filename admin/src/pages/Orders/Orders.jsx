@@ -4,25 +4,56 @@ import {toast} from "react-toastify"
 import { useEffect } from 'react'
 import axios from 'axios'
 import {assets} from '../../assets/admin_assets/assets.js'
+import { useCallback } from 'react'
 
 
 const Orders = ({url}) => {
   const [orders,setOrders] = useState([])
  
-
-useEffect(()=>{
-  const fetchAllOrders = async() => {
+const fetchAllOrders = useCallback(async() => {
     const response = await axios.get(url+"/api/order/list")
     if(response.data.success){
-      setOrders(response.data.data)
+      return response.data.data;
     }
     else{
       toast.error("Error")
     }
-}
-  fetchAllOrders()
+},[url]) 
+
+
+useEffect(()=>{
   
-},[url])
+  fetchAllOrders().then((data)=>setOrders(data))
+  
+},[fetchAllOrders])
+const statusHandler = async (e, orderId) => {
+  const status = e.target.value;
+
+  try {
+    const response = await axios.post(url + "/api/order/status", {
+      orderId,
+      status,
+    });
+
+    if (response.data.success) {
+      setOrders((prev) =>
+        prev.map((order) =>
+          order._id === orderId
+            ? { ...order, status }
+            : order
+            
+        )
+      );
+      toast.success("successfully"+" "+status)
+    } else {
+      toast.error("Something went wrong");
+
+    }
+  } catch (error) {
+    toast.error("Error updating order" + error);
+    
+  }
+};
   return (
     <div className='order add'>
         <h3>Order Page</h3>
@@ -54,9 +85,9 @@ useEffect(()=>{
               </div>
               <p>Items : {order.items.length}</p>
               <p>${order.amount}</p>
-              <select>
+              <select onChange={(e)=>statusHandler(e,order._id)} value={order.status}>
                 <option value="Food Processing">Food Processing</option>
-                <option value="Out For Delivery">Out for Deliver</option>
+                <option value="Out For Delivery">Out for Delivery</option>
                 <option value="Delivered">Delivered</option>
               </select>
             </div>
