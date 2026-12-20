@@ -3,7 +3,7 @@ import "./Verify.css"
 import axios from "axios";
 import { useEffect } from "react";
 const Verify = () => {
-    const [searchParams,setSearchParams] = useSearchParams();
+    const [searchParams] = useSearchParams();
     const success = searchParams.get("success")
     const orderId = searchParams.get("orderId")
     const navigate = useNavigate()

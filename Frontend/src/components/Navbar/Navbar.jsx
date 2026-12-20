@@ -14,7 +14,8 @@ const Navbar = ({setShowLogin}) => {
       setToken("")
       navigate("/")
     }
-   
+
+    
 
   return (
     <div className='navbar'>
@@ -37,8 +38,8 @@ const Navbar = ({setShowLogin}) => {
                   <img src={assets.profile_icon} alt="" />
                   <ul className='nav-profile-dropdown'>
                     <li>
-                      <img src={assets.bag_icon} alt="" />
-                      <p>Orders</p>
+                     <img src={assets.bag_icon} alt="" />
+                      <p onClick={()=>{navigate("/myorders")}}>Orders</p>
                     </li>
                     <hr />
                     <li>

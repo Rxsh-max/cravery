@@ -7,6 +7,7 @@ import Add from "./pages/Add/Add"
 import { ToastContainer } from 'react-toastify';
 
 const App = () => {
+  const url = 'http://localhost:3000'
   return (
     <div>
       <ToastContainer/>
@@ -17,7 +18,7 @@ const App = () => {
         <Routes>
           <Route path="/add" element = {<Add/>} />
           <Route path="/list" element = {<List/>} />
-          <Route path="/orders" element = {<Orders/>} />
+          <Route path="/orders" element = {<Orders url={url}/>} />
         </Routes>
       </div>
     </div>

@@ -1,5 +1,6 @@
 
-import { useContext, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
+import {useNavigate} from 'react-router-dom'
 import { StoreContext } from '../../context/StoreContext'
 import './PlaceOrder.css'
 import axios from 'axios'
@@ -9,7 +10,7 @@ import axios from 'axios'
 const PlaceOrder = () => {
   const {getTotalCartAmount,token,food_list,cartItems} = useContext(StoreContext) //
   const [data , setData] = useState({
-    firstName: "",
+    firstName:"",
     lastName:"",
     email: "",
     street:"",
@@ -17,8 +18,7 @@ const PlaceOrder = () => {
     state:"",
     zipcode:"",
     country:"",
-    phone:""
-    
+    phone:"" 
   })
 
   const placeOrder = async(event) =>{
@@ -53,6 +53,17 @@ const PlaceOrder = () => {
       const value = event.target.value;
       setData(data=>({...data,[name]:value}))
   }
+
+  const navigate = useNavigate()
+  useEffect(()=>{
+    if(!token){
+      navigate('/cart')
+    }
+    else if(getTotalCartAmount()===0){
+      navigate('/cart')
+    }
+  },[token, getTotalCartAmount, navigate])
+
   return (
     <form onSubmit={placeOrder} className='place-order'>
       <div className='place-order-left'>

@@ -61,7 +61,7 @@ const verifyOrder = async(req,res) => {
     try{
         if(success == "true"){
             await orderModel.findByIdAndUpdate(orderId,{payment:true});
-            re.json({success:true,message:"Paid"})
+            res.json({success:true,message:"Paid"})
         }
         else{
             await orderModel.findByIdAndDelete(orderId);
@@ -74,4 +74,24 @@ const verifyOrder = async(req,res) => {
     }
 }
 
-export { placeOrder,verifyOrder };
+const userOrders = async (req,res) => {
+        try{
+                const orders = await orderModel.find({userId:req.body.userId})
+                res.json({success : true,data : orders})
+        }
+        catch(err){
+            res.json({success:false,message : "Error"})
+        }
+}
+
+const listOrders = async(req,res) => {
+  try{
+    const orders = await orderModel.find({})
+    res.json({success:true,data:orders})
+  }
+  catch(err){
+     res.json({success:false,message : "Error"})
+  }
+}
+
+export { placeOrder,verifyOrder,userOrders,listOrders };

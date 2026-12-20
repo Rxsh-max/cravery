@@ -5,7 +5,7 @@ export const StoreContextProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState({});
   const [token, setToken] = useState(() => localStorage.getItem("token") || "");
   const [food_list, setFoodList] = useState([]);
-
+  const url = import.meta.env.VITE_API_URL
   const fetchFoodList = async () => {
     const response = await axios.get(
       `${import.meta.env.VITE_API_URL}/api/food/list`,
@@ -81,6 +81,7 @@ export const StoreContextProvider = ({ children }) => {
     removeFromCart,
     token,
     setToken,
+    url
   };
 
   return (
